@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Diagnosis Form</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        min-height: 100vh;
+        padding: 40px;
+        color: #fff;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    .form-card {
+        background: #ffffff;
+        width: 450px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: fadeIn 0.6s ease-in-out;
+        color: #333;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #aaa;
+        border-radius: 8px;
+        outline: none;
+        font-size: 15px;
+        background: transparent;
+        transition: 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+        border-color: #2575fc;
+    }
+
+    .input-group label {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        background: #fff;
+        padding: 0 5px;
+        transition: 0.3s;
+        color: #777;
+    }
+
+    .input-group input:focus + label,
+    .input-group textarea:focus + label,
+    .input-group input:not(:placeholder-shown) + label,
+    .input-group textarea:not(:placeholder-shown) + label {
+        top: -8px;
+        font-size: 13px;
+        color: #2575fc;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        background: #2575fc;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: 0.3s;
+        letter-spacing: 1px;
+    }
+
+    button:hover {
+        background: #6a11cb;
+        transform: scale(1.03);
+    }
+
+    /* TABLE */
+    table {
+        width: 90%;
+        margin: 30px auto;
+        border-collapse: collapse;
+        background: #ffffff;
+        color: #333;
+        border-radius: 10px;
+        overflow: hidden;
+        animation: fadeIn 0.7s ease-in-out;
+    }
+
+    th, td {
+        padding: 14px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background: #2575fc;
+        color: white;
+        text-align: left;
+    }
+
+    tr:hover {
+        background: #f1f1f1;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>🌟 Patient Diagnosis Entry Form</h2>
+
+<div class="form-card">
+
+    <div class="input-group">
+        <input id="txtPatientID" placeholder=" " />
+        <label>Patient ID</label>
+    </div>
+
+    <div class="input-group">
+        <input id="txtDoctorName" placeholder=" " />
+        <label>Doctor Name</label>
+    </div>
+
+    <div class="input-group">
+        <textarea id="txtSymptoms" placeholder=" "></textarea>
+        <label>Symptoms</label>
+    </div>
+
+    <div class="input-group">
+        <textarea id="txtDiagnosis" placeholder=" "></textarea>
+        <label>Diagnosis</label>
+    </div>
+
+    <div class="input-group">
+        <textarea id="txtPrescribedMedicines" placeholder=" "></textarea>
+        <label>Prescribed Medicines</label>
+    </div>
+
+    <div class="input-group">
+        <input type="date" id="dtpDateOfVisit" />
+        <label style="top:-8px;font-size:13px;">Date of Visit</label>
+    </div>
+
+    <button id="btnSaveDiagnosis">Save Diagnosis</button>
+</div>
+
+<h2>📋 Saved Records</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Diagnosis</th>
+        </tr>
+    </thead>
+    <tbody id="dataTable"></tbody>
+</table>
+
+<script>
+    document.getElementById("btnSaveDiagnosis").addEventListener("click", () => {
+
+        let id = document.getElementById("txtPatientID").value.trim();
+        let doctor = document.getElementById("txtDoctorName").value.trim();
+        let symptoms = document.getElementById("txtSymptoms").value.trim();
+        let diagnosis = document.getElementById("txtDiagnosis").value.trim();
+        let meds = document.getElementById("txtPrescribedMedicines").value.trim();
+        let date = document.getElementById("dtpDateOfVisit").value;
+
+        if (!id || !doctor || !symptoms || !diagnosis || !meds || !date) {
+            alert("⚠ Please fill all fields before saving!");
+            return;
+        }
+
+        let table = document.getElementById("dataTable");
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = id;
+        row.insertCell(1).innerText = doctor;
+        row.insertCell(2).innerText = date;
+        row.insertCell(3).innerText = diagnosis;
+
+        alert("✅ Diagnosis record saved successfully!");
+
+        document.querySelectorAll("input, textarea").forEach(el => el.value = "");
+    });
+</script>
+
+</body>
+</html>
